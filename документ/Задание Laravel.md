@@ -64,7 +64,7 @@ DB_PASSWORD=
 | Поле | Тип | Назначение |
 |---|---|---|
 | id | ID | Идентификатор покупки |
-| name | string | Название товара |
+| name | string | Название товара | name  category quantity status notes created_at updated_at
 | category | string | Категория товара |
 | quantity | unsigned integer | Количество |
 | status | string | Статус покупки |
@@ -91,11 +91,11 @@ purchased → Куплено
 - модель Purchase;
 - миграцию таблицы purchases;
 - ресурсный контроллер PurchaseController;
-- класс StorePurchaseRequest;///
-- класс UpdatePurchaseRequest;///
-- Seeder с тестовыми покупками;///
+- класс StorePurchaseRequest;///***
+- класс UpdatePurchaseRequest;///***
+- Seeder с тестовыми покупками;///***
 - Blade-шаблоны;///
-- общий Bootstrap layout;///
+- общий Bootstrap layout;///***
 - ресурсные маршруты.////
 
 Для создания файлов используйте Artisan-команды.
