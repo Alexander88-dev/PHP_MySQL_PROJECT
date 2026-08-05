@@ -91,11 +91,11 @@ purchased → Куплено
 - модель Purchase;
 - миграцию таблицы purchases;
 - ресурсный контроллер PurchaseController;
-- класс StorePurchaseRequest;///
-- класс UpdatePurchaseRequest;///
-- Seeder с тестовыми покупками;///
+- класс StorePurchaseRequest;///***
+- класс UpdatePurchaseRequest;///***
+- Seeder с тестовыми покупками;///***
 - Blade-шаблоны;///
-- общий Bootstrap layout;///
+- общий Bootstrap layout;///***
 - ресурсные маршруты.////
 
 Для создания файлов используйте Artisan-команды.
