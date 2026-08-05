@@ -14,21 +14,21 @@ return new class extends Migration
     {
         Schema::create('purchases', function (Blueprint $table) {
 
-            $table->id();
+            $table->id();//Идентификатор покупки
             
-            $table->string('name');
+            $table->string('name');//Название товара
             
-            $table->string('category');
+            $table->string('category');//Категория товара
             
-            $table->unsigned('quantity')->integer();
+            $table->unsigned('quantity')->integer();//Количество
             
-            $table->string('status')->enum('planned', 'purchased');
+            $table->string('status')->enum('planned', 'purchased');//Статус покупки
             
-            $table->text('notes')->nullable();
+            $table->text('notes')->nullable();//Примечание
             
-            $table->timestamp('created_at');
+            $table->timestamp('created_at');//Дата создания
             
-            $table->timestamp('updated_at');
+            $table->timestamp('updated_at');//Дата изменения
         });
     }
 
