@@ -4,15 +4,24 @@ namespace App\Http\Controllers;
 
 use App\Models\Purchase;
 use Illuminate\Http\Request;
+use App\Models\Seeder;
 
 class PurchaseController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        //
+        $search = trim(
+            (string) $request->query('search', '')
+        );
+
+        $status = trim(
+            (string) $request->query('status', '')
+        );
+/////!!!!!!!!!!!!!!!
+       
     }
 
     /**

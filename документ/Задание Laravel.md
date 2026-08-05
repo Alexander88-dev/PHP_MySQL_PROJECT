@@ -64,7 +64,7 @@ DB_PASSWORD=
 | Поле | Тип | Назначение |
 |---|---|---|
 | id | ID | Идентификатор покупки |
-| name | string | Название товара |
+| name | string | Название товара | name  category quantity status notes created_at updated_at
 | category | string | Категория товара |
 | quantity | unsigned integer | Количество |
 | status | string | Статус покупки |
