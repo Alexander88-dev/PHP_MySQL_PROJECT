@@ -2,21 +2,32 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Purchase;
 use Illuminate\Database\Seeder;
 
+//Я понял что не так назвал сидел, 
+//менять не буду иначе будут ошибки
 class seeder1 extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        Seeder::query()->create([
-            "title" => '',
-            "description" => '',
-            "status" => Seeder::STATUS_COMPLETED,
-            "deadline" => now()->addDays(0),
+        Purchase::query()->create([
+            "name" => 'Добрый Коля',
+            "category" => 'Напитки',
+            "status" => 'planned',
+            "notes" => 'Пересахарен, газированый',
+        ]);
+        Purchase::query()->create([
+            "name" => 'Лейс с луком',
+            "category" => 'Снеки',
+            "status" => 'purchased',
+            "notes" => 'Хрустящие',
+        ]);
+        Purchase::query()->create([
+            "name" => 'Кофе',
+            "category" => 'Напитки',
+            "status" => 'planned',
+            "notes" => 'Растворимый',
         ]);
     }
 }
