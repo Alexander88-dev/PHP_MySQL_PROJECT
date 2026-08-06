@@ -4,14 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Models\Purchase;
 use Illuminate\Http\Request;
-use App\Models\Seeder;
+use Illuminate\View\View;
+use Illuminate\Http\RedirectResponse;
 
 class PurchaseController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index(Request $request)
+    public function index(Request $request): View
     {
         $search = trim(
             (string) $request->query('search', '')
@@ -20,55 +18,82 @@ class PurchaseController extends Controller
         $status = trim(
             (string) $request->query('status', '')
         );
-/////!!!!!!!!!!!!!!!
-       
+
+        $purchase = Purchase::query()
+            ->search($search)
+            ->status($status)
+            ->latest()
+            ->paginate(5)
+            ->withQueryString();
+        return view('purchases.index', [
+            'purchases' => $purchase,
+            'search' => $search,
+            'selectedStatus' => $status,
+            'statuses' => Purchase::statuses(),
+        ]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    public function create(): View
     {
-        //
+        return view('purchases.create', [
+            'purchase' => new Purchase(),
+            'statuses' => Purchase::statuses(),
+        ]);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
-        //
+        $validated = $request->validate([]);
+
+        $purchase = Purchase::create($validated);
+
+        return redirect()
+            ->route('purchases.show', $purchase)
+            ->with('success', 'Продукт успешно добавлен');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Purchase $purchase)
+
+    public function show(Purchase $purchase): View
     {
-        //
+        return view('purchases.show', [
+            'purchase' => $purchase
+        ]);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Purchase $purchase)
+
+    public function edit(Purchase $purchase): View
     {
-        //
+        return view('purchases.edit', [
+            'purchase' => $purchase,
+            'statuses' => Purchase::statuses(),
+        ]);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Purchase $purchase)
+
+    public function update(Request $request, Purchase $purchase): RedirectResponse
     {
-        //
+        $purchase->update(
+            $request->validated()
+        );
+
+        return redirect()
+            ->route('purchases.show', $purchase)
+            ->with(
+                'success',
+                'Продукт успешно обнавлён'
+            );
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Purchase $purchase)
+
+    public function destroy(Purchase $purchase): RedirectResponse
     {
-        //
+        $purchase->delete();
+
+        return redirect()
+            ->route('purchases.index')
+            ->with(
+                'success',
+                'Продукт успешно удаленён.'
+            );
     }
 }

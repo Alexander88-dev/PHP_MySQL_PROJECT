@@ -1,4 +1,6 @@
-<?php namespace App\Http\Requests;
+<?php
+
+namespace App\Http\Requests;
 
 use App\Models\Purchase;
 use Illuminate\Contracts\Validation\ValidationRule;
@@ -7,45 +9,16 @@ use Illuminate\Validation\Rule;
 
 class StoreTaskRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
     public function authorize(): bool
     {
         return true;
     }
-
     /**
      * Get the validation rules that apply to the request.
      *
      * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array
-        /*name  category quantity status notes created_at updated_at
-        ### Поле category
-
-- обязательное;
-- строка;
-- максимум 100 символов.
-
-### Поле quantity
-
-- обязательное;
-- целое число;
-- минимум 1;
-- максимум 1000.
-
-### Поле status
-
-- обязательное;
-- может содержать только planned или purchased.
-
-### Поле notes
-
-- необязательное;
-- строка;
-- максимум 1000 символов.
-        */
     {
         return [
             'name' => [
@@ -54,48 +27,56 @@ class StoreTaskRequest extends FormRequest
                 'min:2',
                 'max:255'
             ],
-
-            'description' => [
-                'nullabe',
+            'category' => [
                 'string',
-                'max:5000'
+                'max:100'
             ],
-
+            'quantity' => [
+                'int',
+                'min:1',
+                'max:1000'
+            ],
             'status' => [
                 'required',
                 Rule::in(array_keys(Purchase::statuses())),
             ],
 
-            'deadline' => [
-                'nullable',
-                'date'
+            'notes' => [
+                'string',
+                'max:1000'
             ],
         ];
     }
     public function message(): array
     {
         return [
-            'title.required' => 'Введите название задачи',
-            'title.string' => 'Название должно быть строкой',
-            'title.min' => 'Название должно содержать минимум 3 символа',
-            'title.max' => 'Название не должно превышать 255 символов',
+            'name.required' => 'Введите название продукта',
+            'name.string' => 'Название должно быть строкой',
+            'name.min' => 'Название должно содержать минимум 2 символа',
+            'name.max' => 'Название не должно превышать 255 символов',
 
-            'description.max' => 'Описание не должно превышать 5000 символов',
+            'category.string' => 'Категория должно быть строкой',
+            'category.max' => 'Категория не должно превышать 100 символов',
 
-            'status.required' => 'Выберете статус задачи',
+            'quantity.int' => 'Количество должно быть целым числом',
+            'quantity.min' => 'Количество должно содержать минимум 1 символа',
+            'quantity.max' => 'Количество не должно превышать 1000 символов',
+
             'status.in' => 'Выбран недапустимый статус',
 
-            'deadline.date' => 'Укажите корректную дату'
+            'notes.string' => 'Примечание должно быть строкой',
+            'notes.max' => 'Примечание не должно превышать 1000 символов',
         ];
     }
 
-    public function attributes() :array
+    public function attributes(): array
     {
         return [
-            'title' => 'название',
-            'description' => 'описанеие',
+            'name' => 'название',
+            'category' => 'категория',
+            'quantity' => 'количество',
             'status' => 'статус',
-            'deadline' => 'срок выполнения'
-        ];        
+            'notes' => 'Примечание'
+        ];
     }
 }

@@ -58,13 +58,13 @@ DB_PASSWORD=
 Создайте модель: `Purchase`
 
 Создайте таблицу: `purchases`
-
 Таблица должна содержать следующие поля:
+
 
 | Поле | Тип | Назначение |
 |---|---|---|
 | id | ID | Идентификатор покупки |
-| name | string | Название товара | name  category quantity status notes created_at updated_at
+| name | string | Название товара |
 | category | string | Категория товара |
 | quantity | unsigned integer | Количество |
 | status | string | Статус покупки |
@@ -99,19 +99,6 @@ purchased → Куплено
 - ресурсные маршруты.////
 
 Для создания файлов используйте Artisan-команды.
-////////////////////////
-- `php artisan optimize:clear` — очистка кеша
-- `php artisan key:generate` — генерирация ключа приложения
-- `php artisan make:model {название} -m` — создание модели, а `-m` означает создание миграции
-- `php artisan make:controller {название_контролера} --resource --model={модель_к_контроллеру}` — создание контроллера на основе какой-либо модели
-- `php artisan make:request {название_запроса}` — создание запроса
-- `php artisan make:seeder {название_сидера}` — создание сидера
-- `php artisan migrate` — выполнение миграции
-- `php artisan migrate:status` — проверка статус миграции
-- `php artisan route:list` — просмотр всех маршрутов
-- `php artisan db:seed` — запуск сидера
-- `php artisan migrate:fresh --seed` — пересоздание БД
-////////////////////////
 ## 5. Маршруты
 
 Используйте ресурсный маршрут: `Route::resource('purchases', PurchaseController::class);`
@@ -160,7 +147,6 @@ purchased → Куплено
 - максимум 100 символов.
 
 ### Поле quantity
-
 - обязательное;
 - целое число;
 - минимум 1;
@@ -297,7 +283,7 @@ purchased → Куплено
 Выведите:
 
 - название товара;
-- категорию;
+- категорию; 
 - количество;
 - статус;
 - примечание;
